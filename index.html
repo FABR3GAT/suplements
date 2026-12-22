@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Tartaleta" />
+  <meta name="apple-mobile-web-app-title" content="Sarona" />
   <meta name="theme-color" content="#fdf8f4" />
-  <title>Tartaleta de suplements</title>
+  <title>Els suplements de la Sarona</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -117,21 +117,21 @@
 
     <!-- 1. CAPÇALERA + TARTALETA RECTANGULAR FINA (RESUM SETMANAL) -->
     <header class="notebook-card relative overflow-hidden rounded-[2rem] p-4 sm:p-5">
-      <div class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#ff8fab]/15 blur-2xl"></div>
-      <div class="pointer-events-none absolute -bottom-10 -left-8 h-24 w-24 rounded-full bg-[#b7e4c7]/20 blur-2xl"></div>
-
-      <div class="relative flex items-start justify-between gap-2">
-        <div class="text-left">
+      <div class="relative flex items-center justify-between gap-2">
+        <div class="min-w-0 text-left">
           <p id="selected-date-label" class="text-[11px] font-bold uppercase tracking-wider text-suau">
             Avui
           </p>
-          <h1 class="mt-0.5 font-hand text-4xl font-bold leading-none text-xocolata">
-            Tartaleta de suplements
+          <h1
+            class="mt-0.5 font-hand font-bold leading-none text-xocolata"
+            style="white-space: nowrap; font-size: clamp(1.25rem, 6.2vw, 1.95rem);"
+          >
+            Els suplements de la Sarona
           </h1>
         </div>
         <span
           id="daily-badge"
-          class="shrink-0 rounded-full border-[1.6px] border-xocolata/30 bg-vainilla px-3 py-1 text-xs font-bold text-xocolata transition-colors duration-300"
+          class="shrink-0 rounded-full border-[1.6px] border-xocolata/30 bg-vainilla px-2.5 py-1 text-[11px] font-bold text-xocolata transition-colors duration-300"
           aria-live="polite"
         >
           0/7 suplements
@@ -149,19 +149,19 @@
       </div>
 
       <!-- Tartaleta rectangular horitzontal fina -->
-      <div class="relative mt-4">
+      <div class="relative -mx-1 mt-3.5 sm:mx-0">
         <svg
           id="slim-tart-svg"
-          viewBox="0 0 760 158"
+          viewBox="0 0 760 162"
           class="h-auto w-full overflow-visible"
           role="img"
           aria-label="Tartaleta rectangular setmanal de dilluns a diumenge"
         >
-          <ellipse cx="380" cy="116" rx="350" ry="9" fill="#e5d1bf" opacity="0.6" />
+          <ellipse cx="380" cy="120" rx="368" ry="9" fill="#e5d1bf" opacity="0.6" />
 
           <!-- Base fina de massa brisa torrada -->
           <path
-            d="M24 88 L736 88 L729 109 C727 114 722 117 716 117 L44 117 C38 117 33 114 31 109 Z"
+            d="M10 92 L750 92 L743 113 C741 118 736 121 730 121 L30 121 C24 121 19 118 17 113 Z"
             fill="#d6a56e"
             stroke="#5c3a21"
             stroke-width="2.6"
@@ -169,21 +169,21 @@
           />
 
           <g stroke="#5c3a21" stroke-width="1.2" stroke-opacity="0.22" stroke-linecap="round">
-            <path d="M84 96 L86 114" />
-            <path d="M182 96 L183 114" />
-            <path d="M281 96 L281 114" />
-            <path d="M380 96 L380 114" />
-            <path d="M479 96 L479 114" />
-            <path d="M578 96 L577 114" />
-            <path d="M676 96 L674 114" />
+            <path d="M68 100 L70 118" />
+            <path d="M172 100 L173 118" />
+            <path d="M276 100 L276 118" />
+            <path d="M380 100 L380 118" />
+            <path d="M484 100 L484 118" />
+            <path d="M588 100 L587 118" />
+            <path d="M692 100 L690 118" />
           </g>
 
           <!-- Vora superior fina i delicada -->
           <rect
-            x="20"
-            y="48"
-            width="720"
-            height="48"
+            x="6"
+            y="50"
+            width="748"
+            height="50"
             rx="20"
             ry="20"
             fill="#e6be8a"
@@ -191,10 +191,10 @@
             stroke-width="2.6"
           />
           <rect
-            x="26"
-            y="53"
-            width="708"
-            height="38"
+            x="12"
+            y="55"
+            width="736"
+            height="40"
             rx="16"
             ry="16"
             fill="none"
@@ -206,26 +206,26 @@
 
           <!-- Crema pastissera de vainilla fina -->
           <rect
-            x="32"
-            y="58"
-            width="696"
-            height="28"
+            x="18"
+            y="60"
+            width="724"
+            height="30"
             rx="13"
             ry="13"
             fill="#fff6e3"
             stroke="#c99e67"
             stroke-width="1.5"
           />
-          <path d="M54 66 L706 66" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+          <path d="M38 68 L722 68" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
 
           <!-- Divisors discrets entre els 7 dies -->
           <g stroke="#c99e67" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.4">
-            <line x1="133" y1="61" x2="133" y2="83" />
-            <line x1="232" y1="61" x2="232" y2="83" />
-            <line x1="331" y1="61" x2="331" y2="83" />
-            <line x1="430" y1="61" x2="430" y2="83" />
-            <line x1="529" y1="61" x2="529" y2="83" />
-            <line x1="628" y1="61" x2="628" y2="83" />
+            <line x1="120" y1="63" x2="120" y2="87" />
+            <line x1="224" y1="63" x2="224" y2="87" />
+            <line x1="328" y1="63" x2="328" y2="87" />
+            <line x1="432" y1="63" x2="432" y2="87" />
+            <line x1="536" y1="63" x2="536" y2="87" />
+            <line x1="640" y1="63" x2="640" y2="87" />
           </g>
 
           <!-- Capa dinàmica de les 7 fruites Jellycat (DL..DG) -->
@@ -301,13 +301,13 @@
 
     // 7 dies de la setmana (DL -> DG) amb la seva fruita, gènere gramatical exacte i posició dins la tartaleta fina
     const WEEK_FRUITS = [
-      { id: 'maduixa', short: 'DL', full: 'Dilluns', article: 'la', nom: 'maduixa', participi: 'afegida', color: '#FF8FAB', cx: 83 },
-      { id: 'pressec', short: 'DT', full: 'Dimarts', article: 'el', nom: 'préssec', participi: 'afegit', color: '#FFB5A7', cx: 182 },
-      { id: 'llimona', short: 'DC', full: 'Dimecres', article: 'la', nom: 'llimona', participi: 'afegida', color: '#FFE066', cx: 281 },
+      { id: 'maduixa', short: 'DL', full: 'Dilluns', article: 'la', nom: 'maduixa', participi: 'afegida', color: '#FF8FAB', cx: 68 },
+      { id: 'pressec', short: 'DT', full: 'Dimarts', article: 'el', nom: 'préssec', participi: 'afegit', color: '#FFB5A7', cx: 172 },
+      { id: 'llimona', short: 'DC', full: 'Dimecres', article: 'la', nom: 'llimona', participi: 'afegida', color: '#FFE066', cx: 276 },
       { id: 'pera', short: 'DJ', full: 'Dijous', article: 'la', nom: 'pera', participi: 'afegida', color: '#B7E4C7', cx: 380 },
-      { id: 'mandarina', short: 'DV', full: 'Divendres', article: 'la', nom: 'mandarina', participi: 'afegida', color: '#FFAD70', cx: 479 },
-      { id: 'cirera', short: 'DS', full: 'Dissabte', article: 'la', nom: 'cirera', participi: 'afegida', color: '#FF6B8B', cx: 578 },
-      { id: 'nabiu', short: 'DG', full: 'Diumenge', article: 'el', nom: 'nabiu', participi: 'afegit', color: '#C8B6FF', cx: 677 },
+      { id: 'mandarina', short: 'DV', full: 'Divendres', article: 'la', nom: 'mandarina', participi: 'afegida', color: '#FFAD70', cx: 484 },
+      { id: 'cirera', short: 'DS', full: 'Dissabte', article: 'la', nom: 'cirera', participi: 'afegida', color: '#FF6B8B', cx: 588 },
+      { id: 'nabiu', short: 'DG', full: 'Diumenge', article: 'el', nom: 'nabiu', participi: 'afegit', color: '#C8B6FF', cx: 692 },
     ];
 
     // 4 moments del dia amb les seves notes i els 7 suplements amb colors pastel únics
@@ -620,28 +620,14 @@
       const track = document.getElementById('progress-track');
       const msg = document.getElementById('status-message');
 
-      badge.textContent = `${takenCount}/${TOTAL_SUPPLEMENTS} suplements`;
-      badge.style.backgroundColor = takenCount >= TOTAL_SUPPLEMENTS ? activeDay.color : '#fff6e3';
-      fill.style.width = `${percent}%`;
-      fill.style.backgroundColor = activeDay.color;
-      track.setAttribute('aria-valuenow', String(takenCount));
-
-      if (takenCount === 0) {
-        msg.textContent = `Fruita del dia: ${capitalize(activeDay.nom)}. Toca cada suplement per marcar-lo!`;
-      } else if (takenCount < TOTAL_SUPPLEMENTS) {
-        msg.textContent = `Molt bé! Et falten ${TOTAL_SUPPLEMENTS - takenCount} per completar ${activeDay.article} ${activeDay.nom}.`;
-      } else {
-        msg.textContent = `dia complet! ${activeDay.article} ${activeDay.nom} ${activeDay.participi} a la tartaleta!`;
-      }
-
-      // Pintar les 7 fruites sobre la tartaleta fina
+      // Pintar les 7 fruites sobre la tartaleta fina (més grans i llegibles en mòbil)
       const fruitsLayer = document.getElementById('tart-fruits-layer');
       const labelsLayer = document.getElementById('tart-labels-layer');
 
       fruitsLayer.innerHTML = weekDays.map(day => {
-        const s = 0.72;
+        const s = 0.96;
         const tx = day.cx - 50 * s;
-        const ty = day.isCompleted ? 18 : 22;
+        const ty = day.isCompleted ? 4 : 8;
         const isPop = day.key === justCompletedDate && day.isCompleted;
         const animClass = isPop ? 'fruit-pop-in' : (day.isCompleted ? 'fruit-bob' : '');
 
@@ -650,6 +636,20 @@
             <g class="${animClass}">
               ${getFruitInnerSVG(day.id, day.color, day.isCompleted, day.isCompleted)}
             </g>
+          </g>
+        `;
+      }).join('');
+
+      labelsLayer.innerHTML = weekDays.map(day => {
+        const bg = day.isCompleted ? day.color : (day.isSelected ? '#fff6e3' : '#fffdfb');
+        const stroke = day.isSelected || day.isCompleted ? INK : '#d9c5b4';
+        const strokeW = day.isSelected ? '2.5' : '1.4';
+        const textFill = day.isCompleted || day.isSelected ? INK : '#765842';
+
+        return `
+          <g style="cursor:pointer;" onclick="selectDay('${day.key}')">
+            <rect x="${day.cx - 23}" y="131" width="46" height="24" rx="12" fill="${bg}" stroke="${stroke}" stroke-width="${strokeW}" />
+            <text x="${day.cx}" y="147" text-anchor="middle" font-size="12.5" font-weight="700" fill="${textFill}">${day.short}</text>
           </g>
         `;
       }).join('');
