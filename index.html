@@ -2,175 +2,364 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Suplements MVP" />
-  <meta name="theme-color" content="#f3f4f6" />
-  <title>Prototip Funcional · Suplements</title>
+  <meta name="apple-mobile-web-app-title" content="Tartaleta" />
+  <meta name="theme-color" content="#fdf8f4" />
+  <title>Tartaleta de suplements</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Tipografies càlides i arrodonides -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crema: '#fdf8f4',
+            paper: '#fffdfb',
+            vainilla: '#fff6e3',
+            xocolata: '#5c3a21',
+            suau: '#765842',
+            vora: '#ebd9c9',
+          },
+          fontFamily: {
+            hand: ['Caveat', 'cursive'],
+            sans: ['Quicksand', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
 
     body {
-      background-color: #f3f4f6;
-      color: #111827;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fdf8f4;
+      color: #5c3a21;
+      font-family: 'Quicksand', system-ui, -apple-system, sans-serif;
+      background-image: radial-gradient(#e7d5c6 1px, transparent 1px);
+      background-size: 22px 22px;
+      padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
     }
 
-    /* Focus visible clar per accessibilitat (WCAG 2.2) */
+    .notebook-card {
+      background-color: #fffdfb;
+      border: 1.8px solid #ebd9c9;
+      box-shadow: 0 8px 22px -12px rgba(92, 58, 33, 0.14);
+    }
+
+    @keyframes jellyBounce {
+      0% { transform: scale(1, 1); }
+      25% { transform: scale(1.07, 0.91) rotate(-1.5deg); }
+      55% { transform: scale(0.95, 1.06) rotate(1.5deg); }
+      80% { transform: scale(1.02, 0.98) rotate(-0.5deg); }
+      100% { transform: scale(1, 1) rotate(0deg); }
+    }
+
+    .animate-jelly {
+      animation: jellyBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes gentleFruitBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+
+    .fruit-bob {
+      animation: gentleFruitBob 3.2s ease-in-out infinite;
+    }
+
+    @keyframes fruitPopIn {
+      0% { transform: scale(0.3) translateY(-10px); opacity: 0; }
+      60% { transform: scale(1.14) translateY(2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .fruit-pop-in {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: fruitPopIn 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(95vh) rotate(540deg) scale(0.8); opacity: 0; }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
     button:focus-visible {
-      outline: 3px solid #111827;
+      outline: 3px solid #5c3a21;
       outline-offset: 2px;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased pb-12">
+<body class="min-h-screen antialiased selection:bg-[#ff8fab]/30">
 
-  <div class="mx-auto w-full max-w-md px-4 pt-5 pb-8">
+  <div class="mx-auto w-full max-w-md px-4 pt-5 pb-6">
 
-    <!-- Capçalera amb data d'avui, progrés i barra simple -->
-    <header class="rounded-xl border border-gray-300 bg-white p-4 shadow-sm">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <p id="today-date" class="text-xs font-semibold uppercase tracking-wide text-gray-500">
+    <!-- 1. CAPÇALERA + TARTALETA RECTANGULAR FINA (RESUM SETMANAL) -->
+    <header class="notebook-card relative overflow-hidden rounded-[2rem] p-4 sm:p-5">
+      <div class="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#ff8fab]/15 blur-2xl"></div>
+      <div class="pointer-events-none absolute -bottom-10 -left-8 h-24 w-24 rounded-full bg-[#b7e4c7]/20 blur-2xl"></div>
+
+      <div class="relative flex items-start justify-between gap-2">
+        <div class="text-left">
+          <p id="selected-date-label" class="text-[11px] font-bold uppercase tracking-wider text-suau">
             Avui
           </p>
-          <h1 class="mt-0.5 text-xl font-bold text-gray-900">
-            Suplements diaris
+          <h1 class="mt-0.5 font-hand text-4xl font-bold leading-none text-xocolata">
+            Tartaleta de suplements
           </h1>
         </div>
-        <div
-          id="progress-text"
-          class="shrink-0 rounded-md border border-gray-300 bg-gray-100 px-2.5 py-1 text-sm font-bold text-gray-900"
+        <span
+          id="daily-badge"
+          class="shrink-0 rounded-full border-[1.6px] border-xocolata/30 bg-vainilla px-3 py-1 text-xs font-bold text-xocolata transition-colors duration-300"
           aria-live="polite"
         >
-          0 / 7 suplements presos
-        </div>
+          0/7 suplements
+        </span>
       </div>
 
-      <!-- Barra de progrés simple -->
+      <!-- Banner de celebració setmanal (NOMÉS visible quan tots els 7 dies estan complets) -->
       <div
-        id="progress-bar-wrap"
-        class="mt-3.5 h-3 w-full overflow-hidden rounded-full bg-gray-200"
-        role="progressbar"
-        aria-valuemin="0"
-        aria-valuemax="7"
-        aria-valuenow="0"
-        aria-label="Progrés diari de suplements"
+        id="weekly-complete-banner"
+        class="mt-3 hidden items-center justify-center gap-2 rounded-2xl border-[1.6px] border-xocolata/25 bg-[#fff3c4] px-3 py-2 text-center text-xs font-bold text-xocolata"
+        role="status"
+        aria-live="polite"
       >
-        <div
-          id="progress-bar"
-          class="h-full w-0 bg-gray-900 transition-all duration-300 ease-out"
-        ></div>
+        <span>✨ tartaleta setmanal completa! ✨</span>
       </div>
 
-      <!-- Fila setmanal compacta (DL..DG) -->
-      <div class="mt-4 border-t border-gray-200 pt-3">
-        <div class="mb-2 flex items-center justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">
-            Registre setmanal
-          </span>
-          <span id="week-summary" class="text-xs font-semibold text-gray-600">
-            0 / 7 dies complets
-          </span>
-        </div>
-        <div
-          id="week-grid"
-          class="grid grid-cols-7 gap-1.5 text-center"
-          aria-label="Resum de suplements presos per dia de la setmana"
+      <!-- Tartaleta rectangular horitzontal fina -->
+      <div class="relative mt-4">
+        <svg
+          id="slim-tart-svg"
+          viewBox="0 0 760 158"
+          class="h-auto w-full overflow-visible"
+          role="img"
+          aria-label="Tartaleta rectangular setmanal de dilluns a diumenge"
         >
-          <!-- Generat per JS -->
+          <ellipse cx="380" cy="116" rx="350" ry="9" fill="#e5d1bf" opacity="0.6" />
+
+          <!-- Base fina de massa brisa torrada -->
+          <path
+            d="M24 88 L736 88 L729 109 C727 114 722 117 716 117 L44 117 C38 117 33 114 31 109 Z"
+            fill="#d6a56e"
+            stroke="#5c3a21"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+          />
+
+          <g stroke="#5c3a21" stroke-width="1.2" stroke-opacity="0.22" stroke-linecap="round">
+            <path d="M84 96 L86 114" />
+            <path d="M182 96 L183 114" />
+            <path d="M281 96 L281 114" />
+            <path d="M380 96 L380 114" />
+            <path d="M479 96 L479 114" />
+            <path d="M578 96 L577 114" />
+            <path d="M676 96 L674 114" />
+          </g>
+
+          <!-- Vora superior fina i delicada -->
+          <rect
+            x="20"
+            y="48"
+            width="720"
+            height="48"
+            rx="20"
+            ry="20"
+            fill="#e6be8a"
+            stroke="#5c3a21"
+            stroke-width="2.6"
+          />
+          <rect
+            x="26"
+            y="53"
+            width="708"
+            height="38"
+            rx="16"
+            ry="16"
+            fill="none"
+            stroke="#8b5e34"
+            stroke-width="1.2"
+            stroke-dasharray="6 5"
+            opacity="0.4"
+          />
+
+          <!-- Crema pastissera de vainilla fina -->
+          <rect
+            x="32"
+            y="58"
+            width="696"
+            height="28"
+            rx="13"
+            ry="13"
+            fill="#fff6e3"
+            stroke="#c99e67"
+            stroke-width="1.5"
+          />
+          <path d="M54 66 L706 66" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.7" />
+
+          <!-- Divisors discrets entre els 7 dies -->
+          <g stroke="#c99e67" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.4">
+            <line x1="133" y1="61" x2="133" y2="83" />
+            <line x1="232" y1="61" x2="232" y2="83" />
+            <line x1="331" y1="61" x2="331" y2="83" />
+            <line x1="430" y1="61" x2="430" y2="83" />
+            <line x1="529" y1="61" x2="529" y2="83" />
+            <line x1="628" y1="61" x2="628" y2="83" />
+          </g>
+
+          <!-- Capa dinàmica de les 7 fruites Jellycat (DL..DG) -->
+          <g id="tart-fruits-layer"></g>
+
+          <!-- Capa dinàmica de les etiquetes DL..DG -->
+          <g id="tart-labels-layer"></g>
+        </svg>
+      </div>
+
+      <!-- Barra de progrés del dia -->
+      <div class="relative mt-2">
+        <div
+          id="progress-track"
+          class="h-2.5 w-full overflow-hidden rounded-full border border-xocolata/15 bg-crema"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="7"
+          aria-valuenow="0"
+          aria-label="Progrés diari de suplements"
+        >
+          <div
+            id="progress-fill"
+            class="h-full w-0 rounded-full transition-all duration-500 ease-out"
+          ></div>
         </div>
+        <p id="status-message" class="mt-2 text-left text-xs font-semibold text-suau">
+          Toca cada suplement per omplir la fruita d'avui.
+        </p>
       </div>
     </header>
 
-    <!-- 4 moments del dia amb els 7 suplements -->
-    <main id="schedule-container" class="mt-4 space-y-4">
-      <!-- Generat per JS -->
+    <!-- 2. RASTREJADOR DIARI: 4 MOMENTS I 7 SUPLEMENTS -->
+    <main id="schedule-container" class="mt-5 space-y-4">
+      <!-- Generat dinàmicament per JS -->
     </main>
 
-    <!-- Botons discrets de prova a baix -->
-    <footer class="mt-6 flex flex-col gap-2.5 sm:flex-row">
+    <!-- 3. PEU DISCRET AMB BOTONS DE PROVA -->
+    <footer class="mt-7 flex items-center justify-center gap-3 px-1">
       <button
         type="button"
-        onclick="markAllToday()"
-        class="min-h-[48px] flex-1 rounded-lg border border-gray-900 bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-800"
+        onclick="markAllSelected()"
+        class="min-h-[48px] flex-1 rounded-2xl border-[1.6px] border-xocolata/25 bg-vainilla px-4 py-2.5 text-xs font-bold text-xocolata shadow-sm transition hover:bg-[#ffefc7]"
       >
-        Marcar-ho tot d'avui
+        Marcar tot
       </button>
       <button
         type="button"
-        onclick="resetToday()"
-        class="min-h-[48px] flex-1 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-900 transition hover:bg-gray-100"
+        onclick="resetSelected()"
+        class="min-h-[48px] flex-1 rounded-2xl border-[1.6px] border-vora bg-paper px-4 py-2.5 text-xs font-bold text-suau shadow-sm transition hover:border-xocolata/40 hover:text-xocolata"
       >
         Reiniciar avui
       </button>
     </footer>
 
-    <p class="mt-4 text-center text-xs text-gray-500">
-      Prototip funcional (wireframe). Les dades es guarden a localStorage per data (YYYY-MM-DD) i es reinicien automàticament cada dia.
+    <p class="mt-3 text-center text-[11px] font-semibold text-suau/90">
+      Toca qualsevol dia de la tartaleta (DL–DG) per canviar de fruita i provar-ho.
     </p>
   </div>
 
-  <!-- Toast discret de feedback -->
+  <!-- TOAST DISCRET DE CELEBRACIÓ / FEEDBACK -->
   <div
     id="toast"
-    class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white opacity-0 shadow-md transition-all duration-200"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 rounded-full border border-xocolata/20 bg-xocolata px-5 py-2.5 text-sm font-bold text-crema opacity-0 shadow-xl transition-all duration-300"
     role="status"
     aria-live="polite"
   ></div>
 
   <script>
-    const WEEK_DAYS = ['DL', 'DT', 'DC', 'DJ', 'DV', 'DS', 'DG'];
+    const INK = '#5C3A21';
+    const TOTAL_SUPPLEMENTS = 7;
+    const STORAGE_KEY = 'sara_tartaleta_suplements_v2';
 
+    // 7 dies de la setmana (DL -> DG) amb la seva fruita, gènere gramatical exacte i posició dins la tartaleta fina
+    const WEEK_FRUITS = [
+      { id: 'maduixa', short: 'DL', full: 'Dilluns', article: 'la', nom: 'maduixa', participi: 'afegida', color: '#FF8FAB', cx: 83 },
+      { id: 'pressec', short: 'DT', full: 'Dimarts', article: 'el', nom: 'préssec', participi: 'afegit', color: '#FFB5A7', cx: 182 },
+      { id: 'llimona', short: 'DC', full: 'Dimecres', article: 'la', nom: 'llimona', participi: 'afegida', color: '#FFE066', cx: 281 },
+      { id: 'pera', short: 'DJ', full: 'Dijous', article: 'la', nom: 'pera', participi: 'afegida', color: '#B7E4C7', cx: 380 },
+      { id: 'mandarina', short: 'DV', full: 'Divendres', article: 'la', nom: 'mandarina', participi: 'afegida', color: '#FFAD70', cx: 479 },
+      { id: 'cirera', short: 'DS', full: 'Dissabte', article: 'la', nom: 'cirera', participi: 'afegida', color: '#FF6B8B', cx: 578 },
+      { id: 'nabiu', short: 'DG', full: 'Diumenge', article: 'el', nom: 'nabiu', participi: 'afegit', color: '#C8B6FF', cx: 677 },
+    ];
+
+    // 4 moments del dia amb les seves notes i els 7 suplements amb colors pastel únics
     const SCHEDULE = [
       {
         id: 'deju',
-        title: "En dejú (abans d'esmorzar)",
-        note: "Junts per afavorir l'absorció",
+        title: 'En dejú',
+        note: 'La vitamina C ajuda a absorbir millor el ferro.',
+        icon: 'sunrise',
         items: [
-          { id: 'ferro', name: 'Ferro' },
-          { id: 'vitc', name: 'Vitamina C' },
+          { id: 'ferro', name: 'Ferro', color: '#FF8FAB', soft: '#fff0f4' },
+          { id: 'vitc', name: 'Vitamina C', color: '#FFC288', soft: '#fff3e8' },
         ],
       },
       {
         id: 'esmorzar',
         title: 'Esmorzar',
-        note: '',
+        note: 'Pren-la amb l’esmorzar per a una bona absorció.',
+        icon: 'cup',
         items: [
-          { id: 'biotina', name: 'Biotina' },
+          { id: 'biotina', name: 'Biotina', color: '#FFE066', soft: '#fffbe6' },
         ],
       },
       {
         id: 'dinar',
         title: 'Dinar',
-        note: '',
+        note: 'Pren-los amb un àpat principal amb greixos saludables.',
+        icon: 'sun',
         items: [
-          { id: 'vitd', name: 'Vitamina D' },
-          { id: 'omega3', name: 'Omega 3' },
-          { id: 'carbassa', name: 'Oli de llavors de carbassa' },
+          { id: 'vitd', name: 'Vitamina D', color: '#FFF099', soft: '#fffde8' },
+          { id: 'omega3', name: 'Omega 3', color: '#9BE7D8', soft: '#eefbf8' },
+          { id: 'carbassa', name: 'Oli de llavors de carbassa', color: '#B7E4C7', soft: '#effaf3' },
         ],
       },
       {
         id: 'nit',
         title: 'Nit',
-        note: 'Per afavorir el descans',
+        note: 'Pren-lo abans d’anar a dormir per afavorir el descans.',
+        icon: 'moon',
         items: [
-          { id: 'magnesi', name: 'Magnesi bisglicinat' },
+          { id: 'magnesi', name: 'Magnesi bisglicinat', color: '#C8B6FF', soft: '#f5f0ff' },
         ],
       },
     ];
 
-    const TOTAL_SUPPLEMENTS = 7;
-    const STORAGE_KEY = 'sara_suplements_mvp_v1';
+    // Helper per capitalitzar la primera lletra
+    function capitalize(str) {
+      if (!str) return '';
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
 
-    // Data local en format YYYY-MM-DD
+    // Data local en format ISO YYYY-MM-DD
     function getDateKey(date = new Date()) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -178,13 +367,12 @@
       return `${y}-${m}-${d}`;
     }
 
-    // Carrega estat amb reinici automàtic quan canvia la data
+    // Carrega estat amb reinici automàtic diari per data YYYY-MM-DD
     function loadState() {
       const today = getDateKey();
       const fallback = {
-        currentDate: today,
-        takenToday: {},
-        history: {}, // { 'YYYY-MM-DD': number (0..7) }
+        lastOpenedDate: today,
+        records: {}, // { 'YYYY-MM-DD': { ferro: true, ... } }
       };
 
       try {
@@ -192,173 +380,351 @@
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
 
-        if (parsed.currentDate !== today) {
-          const prevCount = Object.values(parsed.takenToday || {}).filter(Boolean).length;
-          const updatedHistory = { ...(parsed.history || {}) };
-          if (parsed.currentDate) {
-            updatedHistory[parsed.currentDate] = prevCount;
+        const records = parsed.records && typeof parsed.records === 'object' ? parsed.records : {};
+        if (parsed.lastOpenedDate !== today) {
+          if (!records[today]) {
+            records[today] = {};
           }
-          const next = {
-            currentDate: today,
-            takenToday: {},
-            history: updatedHistory,
-          };
-          saveState(next);
-          return next;
         }
 
         return {
-          currentDate: today,
-          takenToday: parsed.takenToday || {},
-          history: parsed.history || {},
+          lastOpenedDate: today,
+          records,
         };
-      } catch (err) {
+      } catch (e) {
         return fallback;
       }
     }
 
-    function saveState(nextState) {
+    function saveState() {
       try {
-        const count = Object.values(nextState.takenToday).filter(Boolean).length;
-        nextState.history[nextState.currentDate] = count;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
-      } catch (err) {
-        // Ignora si localStorage no està disponible
+        state.lastOpenedDate = getDateKey();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignora si localStorage està bloquejat
       }
     }
 
     let state = loadState();
+    let selectedDateKey = getDateKey();
+    let justCompletedDate = null;
 
-    // Renderitza la data d'avui en català
-    function renderDate() {
-      const now = new Date();
-      const formatted = now.toLocaleDateString('ca-ES', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-      });
-      document.getElementById('today-date').textContent = formatted;
+    function getTakenMap(dateKey) {
+      if (!state.records[dateKey]) {
+        state.records[dateKey] = {};
+      }
+      return state.records[dateKey];
     }
 
-    // Calcula les 7 dates de la setmana actual (DL..DG)
-    function getCurrentWeekDates() {
+    function getCountForDate(dateKey) {
+      const map = state.records[dateKey] || {};
+      return Object.values(map).filter(Boolean).length;
+    }
+
+    // Retorna les 7 dates de la setmana actual (DL..DG)
+    function getCurrentWeekDays() {
       const now = new Date();
-      const dayOfWeek = now.getDay(); // 0=dg, 1=dl...
-      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const todayKey = getDateKey(now);
+      const dow = now.getDay(); // 0=dg, 1=dl...
+      const diffToMonday = dow === 0 ? -6 : 1 - dow;
       const monday = new Date(now);
       monday.setDate(now.getDate() + diffToMonday);
 
-      return WEEK_DAYS.map((label, idx) => {
+      return WEEK_FRUITS.map((fruit, idx) => {
         const d = new Date(monday);
         d.setDate(monday.getDate() + idx);
         const key = getDateKey(d);
-        const count = key === state.currentDate
-          ? Object.values(state.takenToday).filter(Boolean).length
-          : (state.history[key] || 0);
+        const count = getCountForDate(key);
 
         return {
-          label,
+          ...fruit,
           key,
+          displayDate: d.toLocaleDateString('ca-ES', { weekday: 'long', day: 'numeric', month: 'long' }),
+          isToday: key === todayKey,
+          isSelected: key === selectedDateKey,
+          isCompleted: count >= TOTAL_SUPPLEMENTS,
           count,
-          isToday: key === state.currentDate,
         };
       });
     }
 
-    // Renderitza el progrés i la fila setmanal
-    function renderHeader() {
-      const takenCount = Object.values(state.takenToday).filter(Boolean).length;
-      const percent = Math.round((takenCount / TOTAL_SUPPLEMENTS) * 100);
+    // Generador SVG de cada fruita estil Jellycat Amuseables
+    function getFruitInnerSVG(id, color, isDone, withSparkles = false) {
+      const bodyFill = isDone ? color : 'none';
+      const leafFill = isDone ? '#95d5b2' : 'none';
+      const dash = isDone ? '' : 'stroke-dasharray="4 3"';
+      const strokeW = isDone ? '2.8' : '2.1';
+      const strokeOp = isDone ? '1' : '0.45';
 
-      document.getElementById('progress-text').textContent = `${takenCount} / ${TOTAL_SUPPLEMENTS} suplements presos`;
-      document.getElementById('progress-bar').style.width = `${percent}%`;
-      document.getElementById('progress-bar-wrap').setAttribute('aria-valuenow', String(takenCount));
+      const sparkles = isDone && withSparkles ? `
+        <path d="M84 18l1.6 3.8 3.8 1.6-3.8 1.6-1.6 3.8-1.6-3.8-3.8-1.6 3.8-1.6L84 18z" fill="#ffe066" stroke="${INK}" stroke-width="0.9" stroke-linejoin="round"/>
+        <circle cx="15" cy="24" r="2.5" fill="${color}" stroke="${INK}" stroke-width="0.8"/>
+      ` : '';
 
-      const week = getCurrentWeekDates();
-      const completedDays = week.filter(d => d.count >= TOTAL_SUPPLEMENTS).length;
-      document.getElementById('week-summary').textContent = `${completedDays} / 7 dies complets`;
+      const face = (cxL, cxR, cy, blushY) => isDone ? `
+        <circle cx="${cxL}" cy="${cy}" r="2.9" fill="${INK}"/>
+        <circle cx="${cxL - 0.9}" cy="${cy - 0.9}" r="0.95" fill="#fff"/>
+        <circle cx="${cxR}" cy="${cy}" r="2.9" fill="${INK}"/>
+        <circle cx="${cxR - 0.9}" cy="${cy - 0.9}" r="0.95" fill="#fff"/>
+        <ellipse cx="${cxL - 6.8}" cy="${blushY}" rx="4.2" ry="2.2" fill="#ff758f" opacity="0.48"/>
+        <ellipse cx="${cxR + 6.8}" cy="${blushY}" rx="4.2" ry="2.2" fill="#ff758f" opacity="0.48"/>
+        <path d="M${(cxL + cxR) / 2 - 4.8} ${blushY - 0.4} C${(cxL + cxR) / 2 - 2} ${blushY + 3.2} ${(cxL + cxR) / 2 + 2} ${blushY + 3.2} ${(cxL + cxR) / 2 + 4.8} ${blushY - 0.4}" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      ` : `
+        <path d="M${cxL - 2.6} ${cy} C${cxL - 1} ${cy + 2.2} ${cxL + 1} ${cy + 2.2} ${cxL + 2.6} ${cy}" stroke="${INK}" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M${cxR - 2.6} ${cy} C${cxR - 1} ${cy + 2.2} ${cxR + 1} ${cy + 2.2} ${cxR + 2.6} ${cy}" stroke="${INK}" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M${(cxL + cxR) / 2 - 3.2} ${blushY} H${(cxL + cxR) / 2 + 3.2}" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+      `;
 
-      const weekGrid = document.getElementById('week-grid');
-      weekGrid.innerHTML = week.map(day => {
-        const isDone = day.count >= TOTAL_SUPPLEMENTS;
-        const baseClasses = day.isToday
-          ? 'border-2 border-gray-900 bg-gray-100'
-          : 'border border-gray-200 bg-white';
-        const badgeClasses = isDone
-          ? 'bg-gray-900 text-white'
-          : 'bg-gray-100 text-gray-800';
-
+      if (id === 'maduixa') {
         return `
-          <div class="rounded-lg p-1.5 ${baseClasses}" aria-label="${day.label}: ${day.count} de ${TOTAL_SUPPLEMENTS} suplements presos">
-            <div class="text-[11px] font-bold ${day.isToday ? 'text-gray-900' : 'text-gray-500'}">
-              ${day.label}
-            </div>
-            <div class="mt-1 rounded py-0.5 text-xs font-bold ${badgeClasses}">
-              ${day.count}/${TOTAL_SUPPLEMENTS}
-            </div>
-          </div>
+          <g stroke-opacity="${strokeOp}">
+            ${sparkles}
+            <path d="M50 84C31 82 20 67 20 49C20 34 31 27 50 27C69 27 80 34 80 49C80 67 69 82 50 84Z" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash} stroke-linejoin="round"/>
+            ${isDone ? `<path d="M31 40c-.8 5 .2 9.5 2.4 13" stroke="#fff" stroke-width="3" stroke-opacity="0.8" stroke-linecap="round"/>` : ''}
+            <path d="M50 28C43 19 33 20 29 27C36 28 39 31 42 35C45 31 48 29 50 28Z" fill="${leafFill}" stroke="${INK}" stroke-width="2.1" ${dash} stroke-linejoin="round"/>
+            <path d="M50 28C57 19 67 20 71 27C64 28 61 31 58 35C55 31 52 29 50 28Z" fill="${leafFill}" stroke="${INK}" stroke-width="2.1" ${dash} stroke-linejoin="round"/>
+            <path d="M50 26C50 20 52 16 56 14" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/>
+            ${isDone ? `<path d="M34 45l-1 2.5M66 45l1 2.5M37 67l-.7 2.4M63 67l.7 2.4M50 73v2.5" stroke="${INK}" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/>` : ''}
+            ${face(40, 60, 54, 59)}
+          </g>
         `;
-      }).join('');
+      }
+
+      if (id === 'pressec') {
+        return `
+          <g stroke-opacity="${strokeOp}">
+            ${sparkles}
+            <path d="M50 31C35 24 19 36 20 55C21 72 34 83 50 83C66 83 79 72 80 55C81 36 65 24 50 31Z" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash} stroke-linejoin="round"/>
+            ${isDone ? `<path d="M31 41c-1 4.5 0 8.5 2 11.5" stroke="#fff" stroke-width="3" stroke-opacity="0.8" stroke-linecap="round"/>` : ''}
+            <path d="M50 31C50 23 52 19 55 16" stroke="${INK}" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M51 25C58 17 69 18 73 25C66 28 57 29 51 25Z" fill="${leafFill}" stroke="${INK}" stroke-width="2.1" ${dash} stroke-linejoin="round"/>
+            ${face(39.5, 60.5, 55, 60)}
+          </g>
+        `;
+      }
+
+      if (id === 'llimona') {
+        return `
+          <g stroke-opacity="${strokeOp}">
+            ${sparkles}
+            <path d="M16 52C20 34 33 27 50 27C67 27 80 34 84 52C80 70 67 77 50 77C33 77 20 70 16 52Z" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash} stroke-linejoin="round"/>
+            ${isDone ? `<path d="M31 37c4-3 9-4.5 14-4.5" stroke="#fff" stroke-width="3" stroke-opacity="0.85" stroke-linecap="round"/>` : ''}
+            ${face(40, 60, 52, 57)}
+          </g>
+        `;
+      }
+
+      if (id === 'pera') {
+        return `
+          <g stroke-opacity="${strokeOp}">
+            ${sparkles}
+            <path d="M50 22C41 22 36 30 34 41C31 49 23 55 23 66C23 78 35 86 50 86C65 86 77 78 77 66C77 55 69 49 66 41C64 30 59 22 50 22Z" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash} stroke-linejoin="round"/>
+            ${isDone ? `<path d="M33 62c0 5 1.5 9.5 4.2 12" stroke="#fff" stroke-width="3" stroke-opacity="0.8" stroke-linecap="round"/>` : ''}
+            <path d="M50 22C50 15 53 12 56.5 11" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M51 18C57 12 66 13 69 19C63 22 56 21 51 18Z" fill="${isDone ? '#74c69d' : 'none'}" stroke="${INK}" stroke-width="2.1" ${dash} stroke-linejoin="round"/>
+            ${face(40.5, 59.5, 60, 65)}
+          </g>
+        `;
+      }
+
+      if (id === 'mandarina') {
+        return `
+          <g stroke-opacity="${strokeOp}">
+            ${sparkles}
+            <ellipse cx="50" cy="55" rx="33" ry="27" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash}/>
+            ${isDone ? `<path d="M29 45c2-4 6-7 11-8" stroke="#fff" stroke-width="3" stroke-opacity="0.8" stroke-linecap="round"/>` : ''}
+            <path d="M50 28V22" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M50 25C58 16 71 17 75 26C67 30 57 30 50 25Z" fill="${leafFill}" stroke="${INK}" stroke-width="2.1" ${dash} stroke-linejoin="round"/>
+            ${face(39.5, 60.5, 54, 59.5)}
+          </g>
+        `;
+      }
+
+      if (id === 'cirera') {
+        return `
+          <g stroke-opacity="${strokeOp}">
+            ${sparkles}
+            <path d="M31 53C33 35 42 22 50 15" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" ${dash}/>
+            <path d="M69 53C67 35 58 22 50 15" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" ${dash}/>
+            <path d="M50 15C57 11 65 13 68 19C61 21 55 19 50 15Z" fill="${leafFill}" stroke="${INK}" stroke-width="2" ${dash} stroke-linejoin="round"/>
+            <circle cx="31" cy="64" r="18" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash}/>
+            <circle cx="69" cy="64" r="18" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash}/>
+            ${isDone ? `
+              <path d="M21 56c1.5-2.5 4-4 6.5-4.5M59 56c1.5-2.5 4-4 6.5-4.5" stroke="#fff" stroke-width="2.4" stroke-opacity="0.8" stroke-linecap="round"/>
+              <circle cx="25.5" cy="64" r="2.1" fill="${INK}"/><circle cx="36.5" cy="64" r="2.1" fill="${INK}"/>
+              <ellipse cx="22" cy="68" rx="2.8" ry="1.6" fill="#ffccd5" opacity="0.65"/><ellipse cx="40" cy="68" rx="2.8" ry="1.6" fill="#ffccd5" opacity="0.65"/>
+              <path d="M28 67.5C29.5 70 32.5 70 34 67.5" stroke="${INK}" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+              <circle cx="63.5" cy="64" r="2.1" fill="${INK}"/><circle cx="74.5" cy="64" r="2.1" fill="${INK}"/>
+              <ellipse cx="60" cy="68" rx="2.8" ry="1.6" fill="#ffccd5" opacity="0.65"/><ellipse cx="78" cy="68" rx="2.8" ry="1.6" fill="#ffccd5" opacity="0.65"/>
+              <path d="M66 67.5C67.5 70 70.5 70 72 67.5" stroke="${INK}" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+            ` : `
+              <path d="M23.5 64c1.2 1.4 2.8 1.4 4 0M34.5 64c1.2 1.4 2.8 1.4 4 0" stroke="${INK}" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <path d="M61.5 64c1.2 1.4 2.8 1.4 4 0M72.5 64c1.2 1.4 2.8 1.4 4 0" stroke="${INK}" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+            `}
+          </g>
+        `;
+      }
+
+      // Nabiu
+      return `
+        <g stroke-opacity="${strokeOp}">
+          ${sparkles}
+          <circle cx="50" cy="54" r="29" fill="${bodyFill}" stroke="${INK}" stroke-width="${strokeW}" ${dash}/>
+          <path d="M39 27L42 19L47 25L50 18L53 25L58 19L61 27" fill="${isDone ? '#a288e3' : 'none'}" stroke="${INK}" stroke-width="2.1" ${dash} stroke-linejoin="round" stroke-linecap="round"/>
+          ${isDone ? `<path d="M31 44c2-4.5 5-7.5 9-9" stroke="#fff" stroke-width="3" stroke-opacity="0.8" stroke-linecap="round"/>` : ''}
+          ${face(40, 60, 54, 59.5)}
+        </g>
+      `;
     }
 
-    // Renderitza les 4 seccions amb targetes clicables accessibles
-    function renderSchedule() {
-      const container = document.getElementById('schedule-container');
-      container.innerHTML = SCHEDULE.map(section => {
-        const sectionTaken = section.items.filter(item => state.takenToday[item.id]).length;
+    function getSmallSectionIcon(type) {
+      const icons = {
+        sunrise: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3"/><path d="m5.6 10.6 2.1 2.1"/><path d="M3 18h18"/><path d="m18.4 10.6-2.1 2.1"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>`,
+        cup: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="7" y1="2" x2="7" y2="4"/><line x1="12" y1="2" x2="12" y2="4"/></svg>`,
+        sun: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.3 17.7-1.4 1.4"/><path d="m19.1 4.9-1.4 1.4"/></svg>`,
+        moon: `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+      };
+      return icons[type] || icons.sun;
+    }
+
+    function selectDay(dateKey) {
+      selectedDateKey = dateKey;
+      renderAll();
+    }
+
+    function renderAll() {
+      const weekDays = getCurrentWeekDays();
+      const activeDay = weekDays.find(d => d.isSelected) || weekDays[0];
+      const takenMap = getTakenMap(activeDay.key);
+      const takenCount = Object.values(takenMap).filter(Boolean).length;
+      const percent = Math.round((takenCount / TOTAL_SUPPLEMENTS) * 100);
+      const allWeekComplete = weekDays.every(d => d.isCompleted);
+
+      // Etiqueta de data seleccionada
+      document.getElementById('selected-date-label').textContent =
+        `${activeDay.displayDate}${activeDay.isToday ? ' · Avui' : ' · Vista de dia'}`;
+
+      // Banner de celebració setmanal (només quan els 7 dies estan complets)
+      const weeklyBanner = document.getElementById('weekly-complete-banner');
+      if (allWeekComplete) {
+        weeklyBanner.classList.remove('hidden');
+        weeklyBanner.classList.add('flex');
+      } else {
+        weeklyBanner.classList.add('hidden');
+        weeklyBanner.classList.remove('flex');
+      }
+
+      // Badge & barra de progrés del dia
+      const badge = document.getElementById('daily-badge');
+      const fill = document.getElementById('progress-fill');
+      const track = document.getElementById('progress-track');
+      const msg = document.getElementById('status-message');
+
+      badge.textContent = `${takenCount}/${TOTAL_SUPPLEMENTS} suplements`;
+      badge.style.backgroundColor = takenCount >= TOTAL_SUPPLEMENTS ? activeDay.color : '#fff6e3';
+      fill.style.width = `${percent}%`;
+      fill.style.backgroundColor = activeDay.color;
+      track.setAttribute('aria-valuenow', String(takenCount));
+
+      if (takenCount === 0) {
+        msg.textContent = `Fruita del dia: ${capitalize(activeDay.nom)}. Toca cada suplement per marcar-lo!`;
+      } else if (takenCount < TOTAL_SUPPLEMENTS) {
+        msg.textContent = `Molt bé! Et falten ${TOTAL_SUPPLEMENTS - takenCount} per completar ${activeDay.article} ${activeDay.nom}.`;
+      } else {
+        msg.textContent = `dia complet! ${activeDay.article} ${activeDay.nom} ${activeDay.participi} a la tartaleta!`;
+      }
+
+      // Pintar les 7 fruites sobre la tartaleta fina
+      const fruitsLayer = document.getElementById('tart-fruits-layer');
+      const labelsLayer = document.getElementById('tart-labels-layer');
+
+      fruitsLayer.innerHTML = weekDays.map(day => {
+        const s = 0.72;
+        const tx = day.cx - 50 * s;
+        const ty = day.isCompleted ? 18 : 22;
+        const isPop = day.key === justCompletedDate && day.isCompleted;
+        const animClass = isPop ? 'fruit-pop-in' : (day.isCompleted ? 'fruit-bob' : '');
 
         return `
-          <section class="rounded-xl border border-gray-300 bg-white p-4 shadow-sm">
+          <g transform="translate(${tx}, ${ty}) scale(${s})" style="cursor:pointer;" onclick="selectDay('${day.key}')" role="button" aria-label="Seleccionar ${day.full} (${capitalize(day.nom)})">
+            <g class="${animClass}">
+              ${getFruitInnerSVG(day.id, day.color, day.isCompleted, day.isCompleted)}
+            </g>
+          </g>
+        `;
+      }).join('');
+
+      labelsLayer.innerHTML = weekDays.map(day => {
+        const bg = day.isCompleted ? day.color : (day.isSelected ? '#fff6e3' : '#fffdfb');
+        const stroke = day.isSelected || day.isCompleted ? INK : '#d9c5b4';
+        const strokeW = day.isSelected ? '2.5' : '1.4';
+        const textFill = day.isCompleted || day.isSelected ? INK : '#765842';
+
+        return `
+          <g style="cursor:pointer;" onclick="selectDay('${day.key}')">
+            <rect x="${day.cx - 21}" y="127" width="42" height="22" rx="11" fill="${bg}" stroke="${stroke}" stroke-width="${strokeW}" />
+            <text x="${day.cx}" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="${textFill}">${day.short}</text>
+          </g>
+        `;
+      }).join('');
+
+      justCompletedDate = null;
+
+      // Renderitzar els 4 moments del dia amb la FRUITA D'AQUELL DIA a les 7 targetes
+      const container = document.getElementById('schedule-container');
+      container.innerHTML = SCHEDULE.map(section => {
+        const doneCount = section.items.filter(i => takenMap[i.id]).length;
+        const allDone = doneCount === section.items.length;
+
+        return `
+          <section class="notebook-card rounded-3xl p-4 text-left">
             <div class="flex items-start justify-between gap-2">
-              <div>
-                <h2 class="text-base font-bold text-gray-900">
-                  ${section.title}
-                </h2>
-                ${section.note ? `
-                  <p class="mt-0.5 text-xs font-medium text-gray-600">
+              <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-xocolata/15 bg-vainilla text-xocolata">
+                  ${getSmallSectionIcon(section.icon)}
+                </div>
+                <div>
+                  <h2 class="text-[15px] font-bold leading-tight text-xocolata">
+                    ${section.title}
+                  </h2>
+                  <p class="mt-0.5 text-xs font-semibold text-suau">
                     ${section.note}
                   </p>
-                ` : ''}
+                </div>
               </div>
-              <span class="shrink-0 rounded bg-gray-100 px-2 py-0.5 text-xs font-bold text-gray-700">
-                ${sectionTaken}/${section.items.length}
+              <span class="shrink-0 rounded-full border border-xocolata/15 px-2.5 py-0.5 text-xs font-bold ${
+                allDone ? 'bg-[#b7e4c7]/60 text-xocolata' : 'bg-crema text-suau'
+              }">
+                ${doneCount}/${section.items.length}
               </span>
             </div>
 
-            <div class="mt-3 space-y-2">
+            <div class="mt-3 space-y-2.5">
               ${section.items.map(item => {
-                const isTaken = Boolean(state.takenToday[item.id]);
+                const isTaken = Boolean(takenMap[item.id]);
                 return `
                   <button
                     type="button"
+                    data-supp-id="${item.id}"
                     aria-pressed="${isTaken}"
                     onclick="toggleSupplement('${item.id}')"
-                    class="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-lg border px-3.5 py-3 text-left transition ${
-                      isTaken
-                        ? 'border-gray-900 bg-gray-100 text-gray-900'
-                        : 'border-gray-300 bg-white text-gray-900 hover:bg-gray-50'
-                    }"
+                    style="background-color: ${isTaken ? item.soft : '#fffdfb'}; border-color: ${isTaken ? item.color : '#ebd9c9'};"
+                    class="flex min-h-[64px] w-full items-center justify-between gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-left transition-colors duration-200 hover:brightness-[0.99]"
                   >
-                    <div class="flex items-center gap-3">
-                      <span
-                        class="flex h-6 w-6 shrink-0 items-center justify-center rounded border-2 ${
-                          isTaken
-                            ? 'border-gray-900 bg-gray-900 text-white'
-                            : 'border-gray-400 bg-white text-transparent'
-                        }"
-                        aria-hidden="true"
-                      >
-                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M4.5 10.5l3.5 3.5 7.5-8"></path>
-                        </svg>
-                      </span>
-                      <span class="text-sm font-semibold ${isTaken ? 'line-through text-gray-600' : 'text-gray-900'}">
+                    <div class="flex min-w-0 flex-1 items-center gap-3">
+                      <svg class="h-11 w-11 shrink-0" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                        ${getFruitInnerSVG(activeDay.id, item.color, isTaken, true)}
+                      </svg>
+                      <span class="text-[15px] font-bold leading-tight text-xocolata ${isTaken ? 'line-through decoration-xocolata/40' : ''}">
                         ${item.name}
                       </span>
                     </div>
 
-                    <span class="shrink-0 text-xs font-bold uppercase tracking-wide ${isTaken ? 'text-gray-900' : 'text-gray-500'}">
-                      ${isTaken ? 'Pres' : 'Pendent'}
+                    <span
+                      style="background-color: ${isTaken ? item.color : '#fdf8f4'};"
+                      class="shrink-0 rounded-full border border-xocolata/20 px-3 py-1 font-hand text-xl font-bold leading-none text-xocolata"
+                    >
+                      ${isTaken ? 'pres' : 'pendent'}
                     </span>
                   </button>
                 `;
@@ -369,33 +735,93 @@
       }).join('');
     }
 
+    // Marca o desmarca un suplement del dia seleccionat
     function toggleSupplement(id) {
-      state.takenToday[id] = !state.takenToday[id];
-      saveState(state);
-      renderHeader();
-      renderSchedule();
+      const takenMap = getTakenMap(selectedDateKey);
+      const prevCount = Object.values(takenMap).filter(Boolean).length;
+      takenMap[id] = !takenMap[id];
+      const nextCount = Object.values(takenMap).filter(Boolean).length;
+
+      saveState();
+
+      if (prevCount < TOTAL_SUPPLEMENTS && nextCount === TOTAL_SUPPLEMENTS) {
+        justCompletedDate = selectedDateKey;
+        launchConfetti();
+        const weekDays = getCurrentWeekDays();
+        const activeDay = weekDays.find(d => d.isSelected) || weekDays[0];
+        const allWeekComplete = weekDays.every(d => d.isCompleted);
+        showToast(
+          allWeekComplete
+            ? 'tartaleta setmanal completa! ✨'
+            : `dia complet! ${activeDay.article} ${activeDay.nom} ${activeDay.participi} a la tartaleta!`
+        );
+      }
+
+      renderAll();
+
+      const btn = document.querySelector(`button[data-supp-id="${id}"]`);
+      if (btn) {
+        btn.classList.remove('animate-jelly');
+        void btn.offsetWidth;
+        btn.classList.add('animate-jelly');
+      }
     }
 
-    function markAllToday() {
-      SCHEDULE.forEach(section => {
-        section.items.forEach(item => {
-          state.takenToday[item.id] = true;
+    // Marcar tots els suplements del dia seleccionat
+    function markAllSelected() {
+      const takenMap = getTakenMap(selectedDateKey);
+      const wasDone = Object.values(takenMap).filter(Boolean).length >= TOTAL_SUPPLEMENTS;
+      SCHEDULE.forEach(sec => {
+        sec.items.forEach(item => {
+          takenMap[item.id] = true;
         });
       });
-      saveState(state);
-      renderHeader();
-      renderSchedule();
-      showToast('Tots els suplements d’avui marcats.');
+      saveState();
+
+      if (!wasDone) {
+        justCompletedDate = selectedDateKey;
+        launchConfetti();
+        const weekDays = getCurrentWeekDays();
+        const activeDay = weekDays.find(d => d.isSelected) || weekDays[0];
+        const allWeekComplete = weekDays.every(d => d.isCompleted);
+        showToast(
+          allWeekComplete
+            ? 'tartaleta setmanal completa! ✨'
+            : `dia complet! ${activeDay.article} ${activeDay.nom} ${activeDay.participi} a la tartaleta!`
+        );
+      }
+
+      renderAll();
     }
 
-    function resetToday() {
-      state.takenToday = {};
-      saveState(state);
-      renderHeader();
-      renderSchedule();
-      showToast('Dia reiniciat.');
+    // Reiniciar el dia seleccionat
+    function resetSelected() {
+      state.records[selectedDateKey] = {};
+      saveState();
+      renderAll();
+      showToast('Dia reiniciat!');
     }
 
+    // Confeti suau pastel
+    function launchConfetti() {
+      const colors = ['#FF8FAB', '#FFC288', '#FFE066', '#B7E4C7', '#9BE7D8', '#C8B6FF'];
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const size = Math.random() * 8 + 6;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * (Math.random() > 0.5 ? 1 : 0.6)}px`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.animationDuration = `${Math.random() * 1.4 + 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3500);
+      }
+    }
+
+    // Toast discret
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -407,13 +833,11 @@
       toastTimer = setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
         toast.classList.add('opacity-0', 'translate-y-4');
-      }, 1800);
+      }, 2600);
     }
 
     // Inicialització
-    renderDate();
-    renderHeader();
-    renderSchedule();
+    renderAll();
   </script>
 </body>
 </html>
